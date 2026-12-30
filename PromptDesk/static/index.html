@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptDesk 提示詞工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='4' width='14' height='8' rx='2' fill='%23a8aeb8'/%3E%3Crect x='1' y='4' width='5' height='8' rx='2' fill='%233f51b5'/%3E%3Crect x='6' y='4' width='3' height='8' fill='%231f8a83'/%3E%3C/svg%3E">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <button id="toggleLeft" class="quiet narrow" aria-expanded="false" aria-controls="left">檔案</button>
+  <strong class="brand">PromptDesk</strong>
+  <label>模型 <select id="model"></select></label>
+  <label>Context <select id="ctx"></select></label>
+  <label class="check" id="thinkLabel"><input type="checkbox" id="think"> 先思考再回答</label>
+  <span class="sizes" role="group" aria-label="文字大小"><button data-size="-1">A-</button><button data-size="1">A+</button></span>
+  <label>配色 <select id="theme"><option value="">跟隨系統</option><option value="light">淺色</option><option value="dark">深色</option></select></label>
+  <span id="memory" class="memory" role="status"></span>
+  <button id="unload" class="quiet" data-tip="unload">釋放模型</button>
+  <button id="toggleRight" class="quiet narrow" aria-expanded="false" aria-controls="right">送出內容</button>
+</header>
+<p id="warning" class="warning" role="status" hidden></p>
+
+<main class="desk">
+  <aside id="left" class="panel" aria-label="組合與檔案">
+    <section>
+      <div class="row head"><h2>組合</h2><button id="suggest" class="quiet" data-tip="suggest">幫我挑</button></div>
+      <ul id="sets" class="sets"></ul>
+    </section>
+    <section class="files">
+      <div class="row head"><h2>檔案</h2><button id="rescan" class="quiet">重新掃描</button></div>
+      <input id="search" type="search" placeholder="搜尋檔名、說明、標籤" aria-label="搜尋">
+      <div id="types" class="segments" role="group" aria-label="檔案種類"></div>
+      <div id="tags" class="chips"></div>
+      <div id="files" class="list"></div>
+    </section>
+  </aside>
+
+  <div id="gripLeft" class="grip" role="separator" aria-orientation="vertical" aria-controls="left" aria-label="左側寬度" tabindex="0" title="拖曳調整寬度，按兩下恢復預設"></div>
+
+  <section class="talk" aria-label="對話">
+    <div class="row convbar">
+      <select id="conv" aria-label="切換對話"></select>
+      <button id="newConv" data-tip="newConv">新對話</button>
+      <button id="exportConv" data-tip="exportConv">匯出對話</button>
+      <button id="importConv" data-tip="importConv">匯入對話</button>
+      <input type="file" id="importFile" accept=".zip,application/zip" hidden>
+      <button id="rename" class="quiet">改名</button>
+      <button id="removeConv" class="quiet">刪除</button>
+    </div>
+    <div id="log" class="log" tabindex="0" aria-label="對話內容"></div>
+    <form id="composer" class="composer">
+      <div id="attached" class="attached" hidden>
+        <div id="thumbs" class="thumbs"></div>
+        <div id="clip" class="clip" hidden></div>
+        <div class="row lookbar">
+          <label>看圖模型 <select id="visionModel"></select></label>
+          <label id="guideLabel">看圖方式 <select id="guide" title="標籤有「看圖」的檔案會出現在這裡"></select></label>
+          <label class="check"><input type="checkbox" id="handoff"> 看完後由上方的模型接著寫</label>
+        </div>
+      </div>
+      <div id="docChips" class="chips"></div>
+      <div id="onceChips" class="chips"></div>
+      <div class="inputwrap">
+        <ul id="mention" class="mention" role="listbox" hidden></ul>
+        <textarea id="input" rows="3" placeholder="寫下需求。輸入 @ 可以只在這一句加入某份檔案，也可以直接貼上圖片，或把文字檔、影片拖進來。" aria-label="輸入訊息"></textarea>
+      </div>
+      <div class="row">
+        <button type="button" id="attachDoc" data-tip="attachDoc">附文件</button>
+        <input type="file" id="docPick" multiple hidden>
+        <button type="button" id="attach" data-tip="attach">附圖</button>
+        <input type="file" id="filePick" accept="image/*" multiple hidden>
+        <button type="button" id="attachVideo" data-tip="attachVideo">附影片</button>
+        <input type="file" id="videoPick" hidden>
+        <small class="hint">Enter 送出，Shift+Enter 換行</small>
+        <button type="button" id="undo" class="quiet">收回上一輪</button>
+        <button type="button" id="stop" class="danger" hidden>停止</button>
+        <button type="submit" id="send" class="primary">送出</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="gripRight" class="grip" role="separator" aria-orientation="vertical" aria-controls="right" aria-label="右側寬度" tabindex="0" title="拖曳調整寬度，按兩下恢復預設"></div>
+
+  <aside id="right" class="panel" aria-label="這次會送出的內容">
+    <section>
+      <div class="row head"><h2>這次會送出</h2><button id="preview" class="quiet">預覽全文</button></div>
+      <div class="total"><b id="total">0</b> <span id="limit"></span></div>
+      <div id="meter" class="meter" role="img" aria-label="用量"></div>
+      <ul id="parts" class="parts"></ul>
+      <p id="usageNote" class="note"></p>
+      <div class="row"><button id="saveSet" data-tip="saveSet">存成組合</button><button id="clearSel" class="quiet">清空選擇</button></div>
+    </section>
+    <section class="cardbox">
+      <div class="row head"><h2>交接卡</h2><button id="makeCard" data-tip="makeCard">整理舊對話</button></div>
+      <textarea id="card" aria-label="交接卡內容" placeholder="已經決定的拍法、台詞、素材編號會記在這裡。可以自己寫，也可以按「整理舊對話」產生草稿。"></textarea>
+      <p id="cardNote" class="note"></p>
+      <div class="row"><button id="carry" class="quiet">帶著開新對話</button><button id="uncover" class="quiet" hidden>恢復送出完整對話</button></div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form method="dialog">
+    <div class="row head"><h2 id="dialogTitle"></h2><span id="dialogHead"></span></div>
+    <div id="dialogBody"></div>
+    <div class="row actions" id="dialogActions"></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="alert" hidden></div>
+<div id="tip" class="tip" role="tooltip" popover="manual"></div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# 批次檔保留 Windows 換行，下載 ZIP 也能直接執行
+*.bat -text

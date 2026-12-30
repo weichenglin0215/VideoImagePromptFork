@@ -1,0 +1,16 @@
+# 第三方專案，請從原始位置取得
+/awesome-minimax-h3-prompts/
+/awesome-muse-video-2-prompts/
+/video-prompt-director/
+
+# 個人資料：對話、圖片、附件、設定
+/PromptDesk/data/
+
+# 程式產生的檔案
+__pycache__/
+*.pyc
+*.tmp
+*.part
+Thumbs.db
+desktop.ini
+.DS_Store
