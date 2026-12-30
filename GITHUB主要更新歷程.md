@@ -4,12 +4,13 @@
 > 主程式 PromptDesk 的操作說明請看 [PromptDesk/README.md](PromptDesk/README.md)。
 > V0.7.0.0 以前的版本在上傳 GitHub 之前完成，版號是上傳時依開發紀錄回溯編列的，GitHub 上沒有各版的個別提交。
 
-目前版本：**V0.7.0.0（2026-12-30）**
+目前版本：**V0.7.1.0（2026-12-30）**
 
 ## 更新歷程
 
 | 版本 | 日期 | 更新亮點 |
 | :--- | :--- | :--- |
+| **V0.7.1.0** | 2026-12-30 | **加入 MiniMax H3 官方技能。**新增 `MiniMaxH3Skills/`，附上官方授權條款與來源說明。不再用 Modelfile 另外建立模型，技能一律由 PromptDesk 在對話時載入。 |
 | **V0.7.0.0** | 2026-12-30 | **匯出與匯入對話，首次上傳 GitHub。**①「新對話」右邊新增「匯出對話」「匯入對話」。匯出成一個 `.zip`，內含可直接閱讀的 `對話.md`、完整紀錄、圖片、影片截圖和附件。②匯入一律建立新對話，不覆蓋原有的；內容重新檢查，壞掉或缺少的圖片會略過，這台電腦沒有的技能檔案會列出來。③量運鏡偶爾卡住時，只略過那一段的運鏡，不再讓整支影片失敗。④檔名結尾是「更新歷程」的檔案自動歸為隱藏。 |
 | **V0.6.0.0** | 2026-12-30 | **附影片。**自動找出每個鏡頭、截圖、量出運鏡，再由看圖模型逐鏡說明；截圖可以附到下一句，接著寫稿。可以只看一段時間或拿掉不要的鏡頭，中途停止時會保留看完的部分。需要 ffmpeg，不含聲音。 |
 | **V0.5.0.0** | 2026-12-30 | **附文件、配色、按鈕說明。**①可附劇本、字幕、分鏡表等純文字檔，自動辨認 Big5 等舊編碼，內容留在整個對話。②配色可選跟隨系統、淺色、深色。③游標停在主要按鈕上會顯示詳細用法。④小圖的 token 估計更準。 |
@@ -24,6 +25,7 @@
 | :--- | :--- |
 | `PromptDesk/` | 主程式。只用 Python 內建功能，雙擊 `start.bat` 啟動。`data/` 存放個人的對話、圖片和設定，不會上傳 |
 | `ArtStyle/` | 生圖提示詞的風格說明書與參數清單 |
+| `MiniMaxH3Skills/` | MiniMax H3 官方的影片提示詞技能，取自 [MiniMax-AI/MiniMax-H3](https://github.com/MiniMax-AI/MiniMax-H3)。適用 [MiniMax H3 Community License](MiniMaxH3Skills/LICENSE)，使用前請先看地區與用途限制 |
 
 ## 沒有放進來的第三方專案
 
@@ -34,4 +36,3 @@
 | `awesome-minimax-h3-prompts/` | https://github.com/xianyu110/awesome-minimax-h3-prompts |
 | `awesome-muse-video-2-prompts/` | https://github.com/xianyu110/awesome-muse-video-2-prompts |
 | `video-prompt-director/` | https://github.com/dichenxiang/video-prompt-director |
-| `MiniMaxH3Skills/` | https://github.com/MiniMax-AI/MiniMax-H3 的 `skills` 資料夾 |

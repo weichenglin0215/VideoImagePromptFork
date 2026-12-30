@@ -1,0 +1,8 @@
+MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+
+來源：https://github.com/MiniMax-AI/MiniMax-H3 的 skills 資料夾（版本 199b7d0）
+授權全文：同資料夾的 LICENSE。授權範圍不含歐盟、英國、韓國和美國，使用前請先閱讀地區與用途限制。
+
+Modified files / 本專案更動的檔案：
+- 3d-animation-short-generator/SKILL_中文.md：由本專案翻譯成繁體中文，非官方譯文。
+其餘檔案和官方版本相同。
